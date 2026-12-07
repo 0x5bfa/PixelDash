@@ -1,6 +1,8 @@
 using System.IO;
 using System.Linq;
+using TypedAddressables.Editor;
 using UnityEditor;
+using UnityEditor.AddressableAssets;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
@@ -28,6 +30,12 @@ namespace PixelDash.Editor
             CreateScene(art);
             ConfigurePlayer();
             AssetDatabase.SaveAssets();
+
+            // The art set and the stages are loaded through Addressables with typed keys
+            // ([AssetPath] on StageKey and ArtSetKey); register their addresses from those keys.
+            AddressableAssetSettingsDefaultObject.GetSettings(true);
+            AddressRegistrationMenu.Register();
+
             Debug.Log("[PixelDash] Project setup finished.");
         }
 
@@ -136,21 +144,8 @@ namespace PixelDash.Editor
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = art.themes[0].skyColor;
 
-            var game = new GameObject("Game").AddComponent<Game>();
-            var serialized = new SerializedObject(game);
-            serialized.FindProperty("art").objectReferenceValue = art;
-
-            var stages = serialized.FindProperty("stages");
-            var stageAssets = AssetDatabase.FindAssets("t:TextAsset", new[] { StagesFolder })
-                .Select(AssetDatabase.GUIDToAssetPath)
-                .Where(path => Path.GetFileName(path).StartsWith("stage_"))
-                .OrderBy(path => path)
-                .Select(AssetDatabase.LoadAssetAtPath<TextAsset>)
-                .ToArray();
-            stages.arraySize = stageAssets.Length;
-            for (var i = 0; i < stageAssets.Length; i++)
-                stages.GetArrayElementAtIndex(i).objectReferenceValue = stageAssets[i];
-            serialized.ApplyModifiedPropertiesWithoutUndo();
+            // The game loads its content at run time, so the scene holds no references to it.
+            new GameObject("Game").AddComponent<Game>();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };

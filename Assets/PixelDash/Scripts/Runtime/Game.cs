@@ -1,16 +1,21 @@
 using System.Collections;
+using TypedAddressables;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace PixelDash
 {
     /// <summary>
     /// The game flow: title → stage intro → playing → clear or game over → next stage → all clear → title.
-    /// Also turns gameplay events into sound and HUD updates.
+    /// Content (the art set and each stage) is loaded through Addressables with typed keys, and the
+    /// number of stages is whatever the catalog contains.
     /// </summary>
     public sealed class Game : MonoBehaviour, IGameEvents
     {
         private enum Phase
         {
+            Loading,
             Title,
             Intro,
             Playing,
@@ -22,17 +27,18 @@ namespace PixelDash
         private const float IntroTime = 1.2f;
         private const float ResultDelay = 1.0f;
 
-        [SerializeField] private ArtSet art;
-        [SerializeField] private TextAsset[] stages;
-
         private Camera _camera;
         private CameraFollow _follow;
         private Hud _hud;
         private SoundEffects _sound;
+        private ArtSet _art;
+        private AsyncOperationHandle<ArtSet> _artHandle;
+        private int _stageCount;
 
-        private Phase _phase;
+        private Phase _phase = Phase.Loading;
         private Stage _stage;
         private int _stageIndex;
+        private int _load;
         private int _coins;
         private int _totalCoins;
         private float _time;
@@ -42,6 +48,8 @@ namespace PixelDash
 
         public Stage CurrentStage => _stage;
 
+        public int StageCount => _stageCount;
+
         private void Awake()
         {
             Application.targetFrameRate = 60;
@@ -50,13 +58,36 @@ namespace PixelDash
             if (_follow == null)
                 _follow = _camera.gameObject.AddComponent<CameraFollow>();
 
-            _hud = Hud.Create(art);
             _sound = new SoundEffects(gameObject);
         }
 
-        private void Start()
+        private IEnumerator Start()
         {
-            ShowTitle();
+            _artHandle = ArtSetKey.Main.LoadAssetAsync();
+            yield return _artHandle;
+            if (_artHandle.Status != AsyncOperationStatus.Succeeded)
+            {
+                Debug.LogError($"[PixelDash] Could not load the art set: {_artHandle.OperationException}");
+                yield break;
+            }
+
+            _art = _artHandle.Result;
+            _hud = Hud.Create(_art);
+
+            yield return Content.CountStages(count => _stageCount = count);
+            if (_stageCount == 0)
+            {
+                Debug.LogError("[PixelDash] No stages found. Are stage_01.txt and up registered in Addressables?");
+                yield break;
+            }
+
+            yield return ShowTitle();
+        }
+
+        private void OnDestroy()
+        {
+            if (_artHandle.IsValid())
+                Addressables.Release(_artHandle);
         }
 
         private void Update()
@@ -75,7 +106,7 @@ namespace PixelDash
         public void StartNewGame()
         {
             _totalCoins = 0;
-            StartStage(0);
+            StartCoroutine(StartStage(0));
         }
 
         private void OnTap()
@@ -88,47 +119,52 @@ namespace PixelDash
                     StartNewGame();
                     break;
                 case Phase.Cleared:
-                    if (_stageIndex + 1 < stages.Length)
-                        StartStage(_stageIndex + 1);
+                    if (_stageIndex + 1 < _stageCount)
+                        StartCoroutine(StartStage(_stageIndex + 1));
                     else
                         ShowAllCleared();
                     break;
                 case Phase.GameOver:
-                    StartStage(_stageIndex);
+                    StartCoroutine(StartStage(_stageIndex));
                     break;
                 case Phase.AllCleared:
-                    ShowTitle();
+                    StartCoroutine(ShowTitle());
                     break;
             }
         }
 
-        private void ShowTitle()
+        private IEnumerator ShowTitle()
         {
             _phase = Phase.Title;
-            DestroyStage();
+            _hud.ShowTopBar(false);
+            _hud.ShowMessage("PIXEL DASH", "Run, jump and reach the door!\nTap / Click / Space to jump. Hold to jump higher.", "");
 
             // Show the first stage behind the title, without a player running.
-            var data = StageData.Parse(stages[0].text);
-            _stage = StageBuilder.Build(data, art, this);
-            _camera.backgroundColor = art.GetTheme(data.Theme).skyColor;
-            _follow.Follow(_stage.Player.transform, data.Width, data.Height);
+            StageData data = null;
+            var load = ++_load;
+            yield return Content.LoadStage(new StageKey(1), d => data = d);
+            if (load != _load)
+                yield break;
 
-            _hud.ShowTopBar(false);
+            BuildStage(data);
             _hud.ShowMessage("PIXEL DASH", "Run, jump and reach the door!\nTap / Click / Space to jump. Hold to jump higher.", "TAP TO START");
             _acceptTap = true;
         }
 
-        private void StartStage(int index)
+        private IEnumerator StartStage(int index)
         {
-            DestroyStage();
+            _phase = Phase.Intro;
             _stageIndex = index;
             _coins = 0;
             _time = 0f;
 
-            var data = StageData.Parse(stages[index].text);
-            _stage = StageBuilder.Build(data, art, this);
-            _camera.backgroundColor = art.GetTheme(data.Theme).skyColor;
-            _follow.Follow(_stage.Player.transform, data.Width, data.Height);
+            StageData data = null;
+            var load = ++_load;
+            yield return Content.LoadStage(new StageKey(index + 1), d => data = d);
+            if (load != _load)
+                yield break;
+
+            BuildStage(data);
 
             _hud.ShowTopBar(true);
             _hud.SetHearts(_stage.Player.Health);
@@ -137,41 +173,31 @@ namespace PixelDash
             _hud.SetTime(0f);
             _hud.ShowMessage($"STAGE {index + 1}", data.Title, "READY...");
 
-            _phase = Phase.Intro;
-            StartCoroutine(BeginAfterIntro(_stage));
-        }
-
-        private IEnumerator BeginAfterIntro(Stage stage)
-        {
             yield return new WaitForSeconds(IntroTime);
-            if (_stage != stage || _phase != Phase.Intro)
+            if (load != _load)
                 yield break;
 
             _hud.HideMessage();
             _phase = Phase.Playing;
-            stage.Player.Begin();
+            _stage.Player.Begin();
+        }
+
+        private void BuildStage(StageData data)
+        {
+            if (_stage != null)
+                Destroy(_stage.gameObject);
+
+            _stage = StageBuilder.Build(data, _art, this);
+            _camera.backgroundColor = _art.GetTheme(data.Theme).skyColor;
+            _follow.Follow(_stage.Player.transform, data.Width, data.Height);
         }
 
         private void ShowAllCleared()
         {
             _phase = Phase.AllCleared;
             _hud.ShowTopBar(false);
-            _hud.ShowMessage("ALL CLEAR!", $"You finished every stage.\nCoins collected: {_totalCoins}", "TAP TO RETURN TO TITLE");
+            _hud.ShowMessage("ALL CLEAR!", $"You finished all {_stageCount} stages.\nCoins collected: {_totalCoins}", "TAP TO RETURN TO TITLE");
             _acceptTap = true;
-        }
-
-        private void DestroyStage()
-        {
-            StopAllCoroutines();
-            if (_stage != null)
-                Destroy(_stage.gameObject);
-            _stage = null;
-        }
-
-        private IEnumerator AfterDelay(float seconds, System.Action action)
-        {
-            yield return new WaitForSeconds(seconds);
-            action();
         }
 
         void IGameEvents.Jumped() => _sound.Play(_sound.Jump);
@@ -216,13 +242,20 @@ namespace PixelDash
             var best = BestRecords.Get(stageNumber);
             var body = $"Coins  {_coins} / {_stage.CoinTotal}\nTime  {Hud.FormatTime(_time)}\n" +
                        (newRecord ? "NEW RECORD!" : $"Best  {best.Coins} coins, {Hud.FormatTime(best.Time)}");
-            var hint = stageNumber < stages.Length ? "TAP FOR NEXT STAGE" : "TAP TO CONTINUE";
+            var hint = stageNumber < _stageCount ? "TAP FOR NEXT STAGE" : "TAP TO CONTINUE";
+            var stage = _stage;
 
-            StartCoroutine(AfterDelay(ResultDelay, () =>
-            {
-                _hud.ShowMessage("STAGE CLEAR!", body, hint);
-                _acceptTap = true;
-            }));
+            StartCoroutine(ShowResultAfterDelay(stage, body, hint));
+        }
+
+        private IEnumerator ShowResultAfterDelay(Stage stage, string body, string hint)
+        {
+            yield return new WaitForSeconds(ResultDelay);
+            if (stage != _stage || _phase != Phase.Cleared)
+                yield break;
+
+            _hud.ShowMessage("STAGE CLEAR!", body, hint);
+            _acceptTap = true;
         }
     }
 }

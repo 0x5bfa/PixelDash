@@ -8,4 +8,5 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/PixelDash/Scenes/Main.unity
     guid: 463dea5d9a9723e41a3a24f5b011765d
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 5a244b423594f5d4885c29703b9c8b77, type: 2}
