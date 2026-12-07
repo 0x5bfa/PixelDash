@@ -81,6 +81,8 @@ namespace PixelDash
                 yield break;
             }
 
+            Debug.Log($"[PixelDash] Content loaded: {_stageCount} stages.");
+
             yield return ShowTitle();
         }
 
