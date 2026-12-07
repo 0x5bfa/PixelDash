@@ -1,0 +1,8 @@
+# Unity writes text assets with LF; keep them that way on every platform.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.wav binary
+*.ogg binary
+*.ttf binary

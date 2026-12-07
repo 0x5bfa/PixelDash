@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1ab4f0adbd0e3d45a97eded3099bf36, type: 3}
+  m_Name: artset_main
+  m_EditorClassIdentifier: PixelDash::PixelDash.ArtSet
+  groundLeft: {fileID: 21300000, guid: 465ee4962993e384d8173dae7de89c69, type: 3}
+  ground: {fileID: 21300000, guid: 05e2f628f459ea543b13719a7a6ec6f5, type: 3}
+  groundRight: {fileID: 21300000, guid: 3f86faa995f54db4fbec3ba94810e3d1, type: 3}
+  groundSingle: {fileID: 21300000, guid: 8431386442f3b0d40b4b83ed81168783, type: 3}
+  platformLeft: {fileID: 21300000, guid: c61d9ce2a621c104f875665d5d62a20b, type: 3}
+  platformMiddle: {fileID: 21300000, guid: c7431c738e433d245ab6f030e341e5f4, type: 3}
+  platformRight: {fileID: 21300000, guid: 5905c361ff5c5934e8c70606446f0c86, type: 3}
+  platformSingle: {fileID: 21300000, guid: 7f8ef60effb49094c85c7f48327a87a0, type: 3}
+  block: {fileID: 21300000, guid: 3333917582343f4459b943c968edd104, type: 3}
+  spikes: {fileID: 21300000, guid: be36dc71c341d6643a0da57bd7e41071, type: 3}
+  doorTop: {fileID: 21300000, guid: e3dc4ce71cfa5b648aed4e8e5dfc47e5, type: 3}
+  doorBottom: {fileID: 21300000, guid: bdcba12ae25cdc54e874b7e68902d84e, type: 3}
+  heart: {fileID: 21300000, guid: ef3f4069d23449d4389b534553d5d878, type: 3}
+  heartEmpty: {fileID: 21300000, guid: 9c5ed17a4c34874468dd7a424a1866aa, type: 3}
+  coinFrames:
+  - {fileID: 21300000, guid: 1dfd4d076926a494eb38b83e6f38e3cd, type: 3}
+  - {fileID: 21300000, guid: af5c8d7d81c286244a38648c52f683d1, type: 3}
+  playerFrames:
+  - {fileID: 21300000, guid: f59845a5723212a44a336b5569df24c0, type: 3}
+  - {fileID: 21300000, guid: 40a464cb3c5fddd4ebd5034346f54c31, type: 3}
+  walkerFrames:
+  - {fileID: 21300000, guid: 5e38954472b85684290c3a3da3c625c7, type: 3}
+  - {fileID: 21300000, guid: ae68df3a4b5b0e64c94d86fb58a6f8ab, type: 3}
+  flyerFrames:
+  - {fileID: 21300000, guid: ea5e608da3b478d4e8f055ca185269f9, type: 3}
+  - {fileID: 21300000, guid: aeb4c4ec50e748c4d96901e1e5040dd1, type: 3}
+  - {fileID: 21300000, guid: a10cf14d36f04714ab9ddfb66305a045, type: 3}
+  - {fileID: 21300000, guid: aeb4c4ec50e748c4d96901e1e5040dd1, type: 3}
+  themes:
+  - name: Meadow
+    skyColor: {r: 0.49803922, g: 0.9411765, b: 0.64705884, a: 1}
+    topLeft: {fileID: 21300000, guid: 4cbbb98b09eb58748a99df1e5320726e, type: 3}
+    top: {fileID: 21300000, guid: 1dc27c3c4eba21440ae97906adf28f2e, type: 3}
+    topRight: {fileID: 21300000, guid: aa197388d3c51b645ad4dfbab205b5f7, type: 3}
+    topSingle: {fileID: 21300000, guid: e67d26e6365ffd14c98ada9f928cb849, type: 3}
+    hills:
+    - {fileID: 21300000, guid: 284c1f389ea061f47a177e88eceab464, type: 3}
+    - {fileID: 21300000, guid: 116ebbc6a7ee4f94b854c96deadc1b4d, type: 3}
+    backgroundFill: {fileID: 21300000, guid: b265b8289d757cf4ba2692dc2a94741d, type: 3}
+    decorations:
+    - {fileID: 21300000, guid: 8683c58ffb604994d85209ec8fc3e07f, type: 3}
+    - {fileID: 21300000, guid: 3fb751077f5e13c428a48a8264e26e78, type: 3}
+    - {fileID: 21300000, guid: 5e7d5265441984a429a54f23ec286701, type: 3}
+  - name: Dunes
+    skyColor: {r: 0.9843137, g: 0.7882353, b: 0.48235294, a: 1}
+    topLeft: {fileID: 21300000, guid: aa77fcc6e34bf78448792ce20742bdfe, type: 3}
+    top: {fileID: 21300000, guid: a524df84825dcca4cae77cd4df6874ce, type: 3}
+    topRight: {fileID: 21300000, guid: fcdc7b6cf03bc4f43a6e93cd398c81f0, type: 3}
+    topSingle: {fileID: 21300000, guid: ba0571f60204b324981ccb33d7174576, type: 3}
+    hills:
+    - {fileID: 21300000, guid: be1d3696186ce914eaffa3cbe046ee02, type: 3}
+    - {fileID: 21300000, guid: 07e5fe423248eb342bace12a8de6e52d, type: 3}
+    backgroundFill: {fileID: 21300000, guid: 4ceeccda6593e2a4188d3f6b5b465d75, type: 3}
+    decorations:
+    - {fileID: 21300000, guid: 407232c553e52f04dade8874a394c4b6, type: 3}
+    - {fileID: 21300000, guid: 8683c58ffb604994d85209ec8fc3e07f, type: 3}
+  - name: Snowfield
+    skyColor: {r: 0.8745098, g: 0.9647059, b: 0.9607843, a: 1}
+    topLeft: {fileID: 21300000, guid: 5b362b3758b4be74e92c439b90022cb8, type: 3}
+    top: {fileID: 21300000, guid: b0153d0743e08fc47b2d882fa847f996, type: 3}
+    topRight: {fileID: 21300000, guid: d45091cd103fef7458685e9e21a97658, type: 3}
+    topSingle: {fileID: 21300000, guid: c7e6d16449f051a48a98a9a130c46e16, type: 3}
+    hills:
+    - {fileID: 21300000, guid: ac5c7a6d599ffa840966df77a1467381, type: 3}
+    - {fileID: 21300000, guid: 033a67e0f5e1ab6409d20463a7e4ca7b, type: 3}
+    - {fileID: 21300000, guid: d8f05cb8470fac04cae9e54c3d081256, type: 3}
+    - {fileID: 21300000, guid: 05fb25a405101cc4db7a22eb4a95e0ee, type: 3}
+    backgroundFill: {fileID: 21300000, guid: 3e99c6ede75957c4381f33eb5e33bc22, type: 3}
+    decorations:
+    - {fileID: 21300000, guid: 7b564f7bc9ffcf34f9d78783024fa09a, type: 3}
+    - {fileID: 21300000, guid: 5e7d5265441984a429a54f23ec286701, type: 3}
