@@ -16,7 +16,7 @@ MonoBehaviour:
   m_GUID: 9e5f0ecb4397ade4aa78a64e0b249b44
   m_SerializeEntries:
   - m_GUID: 987a5971d249beb4c9a7207ddac812b1
-    m_Address: artset_main
+    m_Address: art/main
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

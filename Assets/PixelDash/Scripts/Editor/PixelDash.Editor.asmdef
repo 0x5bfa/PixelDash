@@ -7,7 +7,8 @@
         "TypedAddressables.Editor",
         "Unity.Addressables",
         "Unity.Addressables.Editor",
-        "Unity.ResourceManager"
+        "Unity.ResourceManager",
+        "SmartAddresser.Editor"
     ],
     "includePlatforms": [
         "Editor"

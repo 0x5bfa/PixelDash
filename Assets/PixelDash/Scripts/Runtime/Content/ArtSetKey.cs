@@ -2,8 +2,8 @@ using TypedAddressables;
 
 namespace PixelDash
 {
-    /// <summary>An art set by name: <c>artset_main.asset</c> has the address <c>artset_main</c>.</summary>
-    [AssetPath("Assets/PixelDash/Data/artset_{Name}.asset", Group = "Art")]
+    /// <summary>An art set by name: <c>artset_main.asset</c> has the address <c>art/main</c>.</summary>
+    [AssetPath("Assets/PixelDash/Data/artset_{Name}.asset", Address = "art/{Name}")]
     public readonly partial struct ArtSetKey : IAssetKey<ArtSet>
     {
         public static readonly ArtSetKey Main = new ArtSetKey("main");

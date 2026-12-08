@@ -100,6 +100,13 @@
         "com.unity.addressables": "2.11.2"
       }
     },
+    "jp.co.cyberagent.smartaddresser": {
+      "version": "https://github.com/CyberAgentGameEntertainment/SmartAddresser.git?path=/Assets/SmartAddresser#1.2.1",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "bb811b59c17632bb63e627b39742489603bef20e"
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,

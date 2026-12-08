@@ -16,17 +16,17 @@ MonoBehaviour:
   m_GUID: 02f6730c93953314e9a19eb85a523685
   m_SerializeEntries:
   - m_GUID: 7781f19d86059a540be126661fca8949
-    m_Address: stage_02
+    m_Address: stages/02
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a0a57d3d74a6d4448ab8e9847b014a32
-    m_Address: stage_01
+    m_Address: stages/01
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d124ddf4e09946b4eae3d7522f6f2933
-    m_Address: stage_03
+    m_Address: stages/03
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

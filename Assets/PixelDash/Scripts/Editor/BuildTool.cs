@@ -8,7 +8,8 @@ using UnityEngine;
 namespace PixelDash.Editor
 {
     /// <summary>
-    /// Builds the Windows player: registers addresses, builds the Addressables content, then the player.
+    /// Builds the Windows player: applies the SmartAddresser rules, validates the asset keys, builds the
+    /// Addressables content, then the player.
     /// </summary>
     public static class BuildTool
     {
@@ -28,7 +29,10 @@ namespace PixelDash.Editor
 
         private static bool Build()
         {
-            AddressRegistrationMenu.Register();
+            // Validate before the content build, which would otherwise build unchecked addresses.
+            AddressableLayout.ApplyRules();
+            if (!AssetPathValidationMenu.ValidateAndLog())
+                return false;
 
             AddressableAssetSettings.BuildPlayerContent(out var content);
             if (!string.IsNullOrEmpty(content.Error))

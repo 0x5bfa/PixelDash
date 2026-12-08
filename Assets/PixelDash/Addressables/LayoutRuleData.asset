@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c113ff064b10c427fb3a071e46ace37d, type: 3}
+  m_Name: LayoutRuleData
+  m_EditorClassIdentifier: SmartAddresser.Editor::SmartAddresser.Editor.Core.Models.LayoutRules.LayoutRuleData
+  _layoutRule:
+    _settings:
+      _excludeUnversioned:
+        _value: 0
+      _versionExpression:
+        _value: 
+    _addressRules:
+      _internalList:
+      - _id: d8f538eb-1c7f-4afb-af29-57d540bf51b4
+        _addressableGroup: {fileID: 11400000, guid: 7df292d6bdca3a2438c7de91022a2b27, type: 2}
+        _control:
+          _value: 1
+        _assetGroups:
+          _internalList:
+          - _id: 56cbb4c3-cf87-4973-aab9-2651715e56bc
+            _name:
+              _value: Stages
+            _filters:
+              _internalList:
+              - rid: 3464373310825693184
+        _addressProviderInternal:
+          rid: 3464373310825693185
+      - _id: f68e4922-92dd-4e33-a992-556c2c0c2f21
+        _addressableGroup: {fileID: 11400000, guid: ac3cdcefd2c20614084022ab26d0c702, type: 2}
+        _control:
+          _value: 0
+        _assetGroups:
+          _internalList:
+          - _id: c17f51c9-b8dd-45e7-bc6a-363cf2de3d6d
+            _name:
+              _value: Default Asset Group
+            _filters:
+              _internalList: []
+        _addressProviderInternal:
+          rid: 3464373310825693186
+      - _id: 7586e8bb-6a97-4469-a0f9-7ec96cdc8ce5
+        _addressableGroup: {fileID: 11400000, guid: 9e6cec8033c941c4b8cbd287d1c079ef, type: 2}
+        _control:
+          _value: 1
+        _assetGroups:
+          _internalList:
+          - _id: 170e5fb0-bc3f-4296-be87-65adb8145cad
+            _name:
+              _value: Art
+            _filters:
+              _internalList:
+              - rid: 3464373310825693187
+        _addressProviderInternal:
+          rid: 3464373310825693188
+    _labelRules:
+      _internalList: []
+    _versionRules:
+      _internalList: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 3464373310825693184
+      type: {class: RegexBasedAssetFilter, ns: SmartAddresser.Editor.Core.Models.Shared.AssetGroups.AssetFilterImpl, asm: SmartAddresser.Editor}
+      data:
+        _id: 8563a901-66c5-4f20-a56e-10acde8ad8ca
+        _matchWithFolders: 0
+        _condition: 0
+        _assetPathRegex:
+          _isListMode: 0
+          _values:
+          - ^Assets/PixelDash/Stages/stage_\d+\.txt$
+    - rid: 3464373310825693185
+      type: {class: AssetPathBasedAddressProvider, ns: SmartAddresser.Editor.Core.Models.LayoutRules.AddressRules, asm: SmartAddresser.Editor}
+      data:
+        _source: 1
+        _replaceWithRegex: 1
+        _pattern: ^stage_(.+)$
+        _replacement: stages/$1
+    - rid: 3464373310825693186
+      type: {class: AssetPathBasedAddressProvider, ns: SmartAddresser.Editor.Core.Models.LayoutRules.AddressRules, asm: SmartAddresser.Editor}
+      data:
+        _source: 2
+        _replaceWithRegex: 0
+        _pattern: 
+        _replacement: 
+    - rid: 3464373310825693187
+      type: {class: RegexBasedAssetFilter, ns: SmartAddresser.Editor.Core.Models.Shared.AssetGroups.AssetFilterImpl, asm: SmartAddresser.Editor}
+      data:
+        _id: f2986534-3dfe-4534-8585-fcfdc7bbdb23
+        _matchWithFolders: 0
+        _condition: 0
+        _assetPathRegex:
+          _isListMode: 0
+          _values:
+          - ^Assets/PixelDash/Data/artset_[^/]+\.asset$
+    - rid: 3464373310825693188
+      type: {class: AssetPathBasedAddressProvider, ns: SmartAddresser.Editor.Core.Models.LayoutRules.AddressRules, asm: SmartAddresser.Editor}
+      data:
+        _source: 1
+        _replaceWithRegex: 1
+        _pattern: ^artset_(.+)$
+        _replacement: art/$1

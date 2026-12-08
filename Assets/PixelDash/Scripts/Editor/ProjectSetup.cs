@@ -1,8 +1,6 @@
 using System.IO;
 using System.Linq;
-using TypedAddressables.Editor;
 using UnityEditor;
-using UnityEditor.AddressableAssets;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
@@ -32,9 +30,9 @@ namespace PixelDash.Editor
             AssetDatabase.SaveAssets();
 
             // The art set and the stages are loaded through Addressables with typed keys
-            // ([AssetPath] on StageKey and ArtSetKey); register their addresses from those keys.
-            AddressableAssetSettingsDefaultObject.GetSettings(true);
-            AddressRegistrationMenu.Register();
+            // ([AssetPath] on StageKey and ArtSetKey). SmartAddresser registers them with the keys'
+            // addresses, and TypedAddressables checks that it did.
+            AddressableLayout.SetUp();
 
             Debug.Log("[PixelDash] Project setup finished.");
         }
